@@ -26,8 +26,8 @@ import org.springframework.security.oauth2.server.authorization.client.InMemoryR
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClient;
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClientRepository;
 // OAuth2AuthorizationServerConfiguration 用于 jwtDecoder，可能不再直接用于 applyDefaultSecurity
-import org.springframework.security.oauth2.server.authorization.config.annotation.web.configuration.OAuth2AuthorizationServerConfiguration;
-import org.springframework.security.oauth2.server.authorization.config.annotation.web.configurers.OAuth2AuthorizationServerConfigurer;
+import org.springframework.security.config.annotation.web.configuration.OAuth2AuthorizationServerConfiguration;
+import org.springframework.security.config.annotation.web.configurers.oauth2.server.authorization.OAuth2AuthorizationServerConfigurer;
 import org.springframework.security.oauth2.server.authorization.settings.AuthorizationServerSettings;
 import org.springframework.security.oauth2.server.authorization.settings.ClientSettings;
 import org.springframework.security.oauth2.server.authorization.settings.TokenSettings;
@@ -70,7 +70,9 @@ public class AuthServerConfig {
 	public SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http) throws Exception {
 		// 使用 http.with(Configurer, Customizer) 替代 http.apply(Configurer)
 		// 1. 应用 OAuth2AuthorizationServerConfigurer 的默认配置
-		http.with(new OAuth2AuthorizationServerConfigurer(), Customizer.withDefaults());
+		OAuth2AuthorizationServerConfigurer authorizationServerConfigurer = new OAuth2AuthorizationServerConfigurer();
+		http.securityMatcher(authorizationServerConfigurer.getEndpointsMatcher());
+		http.with(authorizationServerConfigurer, Customizer.withDefaults());
 
 		// 2. 获取已应用的 configurer 实例以进行进一步的自定义，例如启用 OIDC
 		http.getConfigurer(OAuth2AuthorizationServerConfigurer.class)

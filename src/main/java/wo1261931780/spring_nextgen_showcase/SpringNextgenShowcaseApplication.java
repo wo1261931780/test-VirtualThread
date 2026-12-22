@@ -5,6 +5,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.service.invoker.HttpServiceProxyFactory;
+import org.springframework.web.reactive.function.client.support.WebClientAdapter;
+import wo1261931780.spring_nextgen_showcase.client.StockServiceClient;
+import wo1261931780.spring_nextgen_showcase.entity.ProductServiceClient;
 
 /**
  * @author junw
@@ -76,4 +79,16 @@ public class SpringNextgenShowcaseApplication {
 	// 			.build();
 	// 	return factory.createClient(StockServiceClient.class);
 	// }
+
+	@Bean
+	public StockServiceClient stockServiceClient(WebClient webClient) {
+		HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(WebClientAdapter.create(webClient)).build();
+		return factory.createClient(StockServiceClient.class);
+	}
+
+	@Bean
+	public ProductServiceClient productServiceClient(WebClient webClient) {
+		HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(WebClientAdapter.create(webClient)).build();
+		return factory.createClient(ProductServiceClient.class);
+	}
 }
