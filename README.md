@@ -1,15 +1,15 @@
 # test-VirtualThread - Spring NextGen Showcase
 
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4.5-brightgreen.svg)
-![Java](https://img.shields.io/badge/Java-17%2B%20%2821%20Recommended%29-blue.svg)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.1-brightgreen.svg)
+![Java](https://img.shields.io/badge/Java-25-blue.svg)
 ![Virtual Threads](https://img.shields.io/badge/Virtual%20Threads-Project%20Loom-orange.svg)
 ![License](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)
 
-> 演示 Spring Boot 3 和现代 Java 的虚拟线程、声明式 HTTP 客户端、授权服务器等先进特性
+> 演示 Spring Boot 4.2.1 和现代 Java 的虚拟线程、声明式 HTTP 客户端、授权服务器等先进特性
 
 ## 📖 项目简介
 
-test-VirtualThread 是一个演示应用程序,旨在展示 **Spring Boot 3** 和现代 Java 中可用的先进特性。它提供了一个参考架构,总结了如何集成 **虚拟线程 (Virtual Threads)**、**声明式 HTTP 客户端 (@HttpExchange)** 以及 **Spring 授权服务器 (Spring Authorization Server)** 等核心组件。
+test-VirtualThread 是一个演示应用程序,旨在展示 **Spring Boot 4.2.1** 和现代 Java 中可用的先进特性。它提供了一个参考架构,总结了如何集成 **虚拟线程 (Virtual Threads)**、**声明式 HTTP 客户端 (@HttpExchange)** 以及 **Spring 授权服务器 (Spring Authorization Server)** 等核心组件。
 
 ## 🏗️ 系统架构
 
@@ -25,7 +25,7 @@ graph TB
         Router[路由转发]
     end
     
-    subgraph Application[应用层 Spring Boot 3.4.5]
+    subgraph Application[应用层 Spring Boot 4.2.1]
         VirtualThread[虚拟线程池<br/>Project Loom]
         HttpExchange[声明式HTTP客户端<br/>@HttpExchange]
         Reactive[响应式栈<br/>WebFlux]
@@ -192,7 +192,7 @@ public class AuthServerConfig {
 ## 🚀 快速开始
 
 ### 环境依赖
-- **Java 21+** (建议使用 JDK 21 或更高版本以完整体验虚拟线程特性,最低要求 JDK 17)
+- **JDK 25**（本项目 `pom.xml` 使用 Java 25；虚拟线程特性自 JDK 21 起可用）
 - **Maven** (已包含 Maven Wrapper 脚本)
 
 ### 运行应用程序
@@ -361,4 +361,4 @@ curl -X POST http://localhost:8080/oauth2/token \
 
 ---
 
-**说明**: 本项目主要用于学习和演示 Spring Boot 3 和现代 Java 的新特性。建议使用 JDK 21 以获得最佳体验。
+**说明**: 本项目主要用于学习和演示 Spring Boot 4.2.1 和现代 Java 的新特性，使用 JDK 25 构建运行。
